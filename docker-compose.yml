@@ -1,29 +1,14 @@
-version: '3.8'
-
+version: '3.9'
 services:
-  app:
-    build: .
-    ports:
-      - "3000:3000"
+  postgres:
+    image: postgres:16
     environment:
-      - NODE_ENV=development
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
     volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-    command: bun --hot index.ts
-    restart: unless-stopped
-
-  # Uncomment if you need a database
-  # postgres:
-  #   image: postgres:15
-  #   environment:
-  #     POSTGRES_DB: myapp
-  #     POSTGRES_USER: user
-  #     POSTGRES_PASSWORD: password
-  #   ports:
-  #     - "5432:5432"
-  #   volumes:
-  #     - postgres_data:/var/lib/postgresql/data
-
-# volumes:
-#   postgres_data:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
